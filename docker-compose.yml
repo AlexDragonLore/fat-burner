@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: motivatorbot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build:
+      context: .
+      dockerfile: src/MotivatorBot.Host/Dockerfile
+    environment:
+      TELEGRAM__BOTTOKEN: ${TELEGRAM__BOTTOKEN}
+      CONNECTIONSTRINGS__DEFAULTCONNECTION: "Host=postgres;Port=5432;Database=motivatorbot;Username=postgres;Password=postgres"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

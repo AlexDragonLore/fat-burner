@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MotivatorBot.Domain/MotivatorBot.Domain.csproj" />
+    <Project Path="src/MotivatorBot.DomainServices/MotivatorBot.DomainServices.csproj" />
+    <Project Path="src/MotivatorBot.Host/MotivatorBot.Host.csproj" />
+    <Project Path="src/MotivatorBot.Infrastructure/MotivatorBot.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MotivatorBot.IntegrationTests/MotivatorBot.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
